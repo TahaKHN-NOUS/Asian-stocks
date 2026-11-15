@@ -1,0 +1,10 @@
+version,case,original_result,reference,status
+Projet.py,default continuous TW,0.05002456679673629,0.050024566795764766,matches
+jude_test.py,default geometric price,0.04823581050164294,0.04823581050164301,matches
+jude_test.py,default discrete TW,0.050323431025153964,0.050323431111967895,matches
+code-rayane.py,default discrete TW,0.050323561839576814,0.050323431111967895,matches within appendix CDF error bound
+code_final.py,default discrete TW,0.05044847461636198,0.050323431111967895,incorrect/nonfinite
+code_final.py,default geometric price,0.04853739310848609,0.04823581050164301,incorrect/nonfinite
+code-rayane.py,zero-rate discrete TW,0.0,0.04921091423691237,incorrect/nonfinite
+code_final.py,zero-rate discrete TW,nan,0.04921091423691237,incorrect/nonfinite
+test-rayane.py,MC runtime,nan,nan,AttributeError: module 'numpy' has no attribute 'cumsm'

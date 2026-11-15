@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using the code or numerical study."
+title: "Arithmetic Asian Options — PRB222"
+type: software
+version: 1.0.0
+date-released: 2026-11-15
+authors:
+  - family-names: "En-Nahas"
+    given-names: "El Mehdi"
+  - family-names: "Khazzaka"
+    given-names: "Jude Nemer"
+  - family-names: "Khn-nous"
+    given-names: "Taha"
+  - family-names: "Lallouch"
+    given-names: "Rayane"
+repository-code: "https://github.com/TahaKHN-NOUS/Asian-stocks"
+license: MIT

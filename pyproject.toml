@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asian-options-prb222"
+version = "1.0.0"
+description = "Arithmetic Asian options: moment matching, Monte Carlo and variance reduction"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
+authors = [
+  {name = "El Mehdi En-Nahas"},
+  {name = "Jude Nemer Khazzaka"},
+  {name = "Taha Khn-nous"},
+  {name = "Rayane Lallouch"},
+]
+
+[project.urls]
+Repository = "https://github.com/TahaKHN-NOUS/Asian-stocks"
+
+[project.scripts]
+asian-options = "asian_options.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["asian_options*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

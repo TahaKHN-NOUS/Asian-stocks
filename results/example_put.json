@@ -1,0 +1,59 @@
+{
+  "tw": 0.04781195696097982,
+  "estimates": {
+    "plain": {
+      "price": 0.04810237000687767,
+      "standard_error": 0.0006495631526324872,
+      "ci_low": 0.04703393369933609,
+      "ci_high": 0.04917080631441925,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    },
+    "geometric": {
+      "price": 0.04769816138740724,
+      "standard_error": 1.7488194000353162e-05,
+      "ci_low": 0.047669395868076926,
+      "ci_high": 0.047726926906737556,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    },
+    "mean": {
+      "price": 0.047382743510087706,
+      "standard_error": 0.00036896887642626545,
+      "ci_low": 0.046775843715465754,
+      "ci_high": 0.04798964330470966,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    },
+    "combined": {
+      "price": 0.047701051366152214,
+      "standard_error": 1.740113730102496e-05,
+      "ci_low": 0.04767242904234954,
+      "ci_high": 0.047729673689954885,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    },
+    "via_parity": {
+      "price": 0.047679610057815555,
+      "standard_error": 2.217180613339356e-05,
+      "ci_low": 0.047643140682080976,
+      "ci_high": 0.047716079433550135,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    },
+    "parity_switch": {
+      "price": 0.04769816138740724,
+      "standard_error": 1.7488194000353162e-05,
+      "ci_low": 0.047669395868076926,
+      "ci_high": 0.047726926906737556,
+      "paths": 10000,
+      "confidence": 0.9,
+      "positive_payoffs": 5251
+    }
+  }
+}

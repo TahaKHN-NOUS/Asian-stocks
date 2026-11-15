@@ -1,0 +1,40 @@
+test_arithmetic_mean_and_variance (tests.test_monte_carlo.MonteCarloTests.test_arithmetic_mean_and_variance) ... ok
+test_batch_size_does_not_change_paths (tests.test_monte_carlo.MonteCarloTests.test_batch_size_does_not_change_paths) ... ok
+test_box_muller_moments_and_odd_count (tests.test_monte_carlo.MonteCarloTests.test_box_muller_moments_and_odd_count) ... ok
+test_box_muller_zero_uniform_is_safe (tests.test_monte_carlo.MonteCarloTests.test_box_muller_zero_uniform_is_safe) ... ok
+test_confidence_interval_is_90_percent (tests.test_monte_carlo.MonteCarloTests.test_confidence_interval_is_90_percent) ... ok
+test_deterministic_zero_volatility (tests.test_monte_carlo.MonteCarloTests.test_deterministic_zero_volatility) ... ok
+test_explicit_gbm_path_and_time_zero (tests.test_monte_carlo.MonteCarloTests.test_explicit_gbm_path_and_time_zero) ... ok
+test_geometric_control_reduces_variance (tests.test_monte_carlo.MonteCarloTests.test_geometric_control_reduces_variance) ... ok
+test_geometric_distribution (tests.test_monte_carlo.MonteCarloTests.test_geometric_distribution) ... ok
+test_independent_pilot_coefficients (tests.test_monte_carlo.MonteCarloTests.test_independent_pilot_coefficients) ... ok
+test_invalid_simulation_arguments (tests.test_monte_carlo.MonteCarloTests.test_invalid_simulation_arguments) ... ok
+test_nested_path_prefixes (tests.test_monte_carlo.MonteCarloTests.test_nested_path_prefixes) ... ok
+test_parity_switch_uses_known_moneyness (tests.test_monte_carlo.MonteCarloTests.test_parity_switch_uses_known_moneyness) ... ok
+test_payoff_parity_pathwise (tests.test_monte_carlo.MonteCarloTests.test_payoff_parity_pathwise) ... ok
+test_uniform_stream_reproducibility_and_separation (tests.test_monte_carlo.MonteCarloTests.test_uniform_stream_reproducibility_and_separation) ... ok
+test_uses_only_uniform_generator (tests.test_monte_carlo.MonteCarloTests.test_uses_only_uniform_generator) ... ok
+test_zero_strike_parity_is_exact (tests.test_monte_carlo.MonteCarloTests.test_zero_strike_parity_is_exact) ... ok
+test_appendix_cdf_error_bound (tests.test_pricing.PricingTests.test_appendix_cdf_error_bound) ... ok
+test_continuous_limit (tests.test_pricing.PricingTests.test_continuous_limit) ... ok
+test_continuous_moments_against_assignment_formula (tests.test_pricing.PricingTests.test_continuous_moments_against_assignment_formula) ... ok
+test_continuous_zero_rate (tests.test_pricing.PricingTests.test_continuous_zero_rate) ... ok
+test_discrete_moments_against_double_covariance_sum (tests.test_pricing.PricingTests.test_discrete_moments_against_double_covariance_sum) ... ok
+test_fixing_counts_and_invalid_horizon (tests.test_pricing.PricingTests.test_fixing_counts_and_invalid_horizon) ... ok
+test_geometric_parameters_against_brownian_covariance (tests.test_pricing.PricingTests.test_geometric_parameters_against_brownian_covariance) ... ok
+test_invalid_parameters (tests.test_pricing.PricingTests.test_invalid_parameters) ... ok
+test_known_geometric_reference_and_true_discount (tests.test_pricing.PricingTests.test_known_geometric_reference_and_true_discount) ... ok
+test_nonpositive_strikes (tests.test_pricing.PricingTests.test_nonpositive_strikes) ... ok
+test_price_bounds_and_geometric_lower_bound (tests.test_pricing.PricingTests.test_price_bounds_and_geometric_lower_bound) ... ok
+test_put_call_parity (tests.test_pricing.PricingTests.test_put_call_parity) ... ok
+test_seasoned_identity_for_both_payoffs (tests.test_pricing.PricingTests.test_seasoned_identity_for_both_payoffs) ... ok
+test_single_fixing_is_european (tests.test_pricing.PricingTests.test_single_fixing_is_european) ... ok
+test_strike_monotonicity_and_convexity (tests.test_pricing.PricingTests.test_strike_monotonicity_and_convexity) ... ok
+test_tiny_volatility_retains_positive_variance (tests.test_pricing.PricingTests.test_tiny_volatility_retains_positive_variance) ... ok
+test_zero_maturity (tests.test_pricing.PricingTests.test_zero_maturity) ... ok
+test_zero_volatility (tests.test_pricing.PricingTests.test_zero_volatility) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.323s
+
+OK

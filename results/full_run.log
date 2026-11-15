@@ -1,0 +1,10 @@
+Q8-Q9: convergence and strike sweep completed.
+Q10: volatility sweep completed.
+Q11-Q12: fixing-grid comparisons completed.
+{
+  "main_paths": 200000,
+  "pilot_paths": 10000,
+  "geometric_variance_reduction": 1293.7082368330975,
+  "precision_achieved": true,
+  "elapsed_seconds": 24.263221187000454
+}

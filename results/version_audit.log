@@ -1,0 +1,9 @@
+{'version': 'Projet.py', 'case': 'default continuous TW', 'original_result': 0.05002456679673629, 'reference': 0.050024566795764766, 'status': 'matches'}
+{'version': 'jude_test.py', 'case': 'default geometric price', 'original_result': 0.04823581050164294, 'reference': 0.04823581050164301, 'status': 'matches'}
+{'version': 'jude_test.py', 'case': 'default discrete TW', 'original_result': 0.050323431025153964, 'reference': 0.050323431111967895, 'status': 'matches'}
+{'version': 'code-rayane.py', 'case': 'default discrete TW', 'original_result': 0.050323561839576814, 'reference': 0.050323431111967895, 'status': 'matches within appendix CDF error bound'}
+{'version': 'code_final.py', 'case': 'default discrete TW', 'original_result': 0.05044847461636198, 'reference': 0.050323431111967895, 'status': 'incorrect/nonfinite'}
+{'version': 'code_final.py', 'case': 'default geometric price', 'original_result': 0.04853739310848609, 'reference': 0.04823581050164301, 'status': 'incorrect/nonfinite'}
+{'version': 'code-rayane.py', 'case': 'zero-rate discrete TW', 'original_result': 0.0, 'reference': 0.04921091423691237, 'status': 'incorrect/nonfinite'}
+{'version': 'code_final.py', 'case': 'zero-rate discrete TW', 'original_result': nan, 'reference': 0.04921091423691237, 'status': 'incorrect/nonfinite'}
+{'version': 'test-rayane.py', 'case': 'MC runtime', 'original_result': nan, 'reference': nan, 'status': "AttributeError: module 'numpy' has no attribute 'cumsm'"}

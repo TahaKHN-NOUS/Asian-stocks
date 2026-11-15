@@ -1,0 +1,4 @@
+# Tested direct-dependency versions; not a transitive environment lock.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
