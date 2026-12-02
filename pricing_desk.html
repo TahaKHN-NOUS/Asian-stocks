@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asian option desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142f32;font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:3rem 1rem}header{border-top:5px solid #19766e;padding:1.2rem 0}h1{font:clamp(2.4rem,6vw,4rem)/1.1 Georgia,serif;margin:.5rem 0}h2{font:1.6rem Georgia,serif;margin:0 0 1rem}p{margin:.65rem 0;color:#415956}section{padding:1.5rem;background:white;border:1px solid #d5dfdc;border-radius:12px;margin:1rem 0}fieldset{border:0;padding:0;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem}label{display:block;font-weight:600;font-size:.92rem}input,select,button{font:inherit}input,select{width:100%;margin-top:.25rem;padding:.6rem;border-radius:5px;border:1px solid #9aaca7;background:white;color:inherit}input[type=checkbox]{width:auto;margin-right:.5rem}button{background:#12645b;color:white;border:0;border-radius:6px;padding:.7rem 1.15rem;font-weight:650;cursor:pointer}button:disabled{opacity:.55}strong{font-variant-numeric:tabular-nums}#value{font:2.5rem Georgia,serif;color:#115e55}summary{cursor:pointer;font-weight:600;margin:.8rem 0}a{color:#17665f}output{display:block;margin-top:.7rem}footer{font-size:.875rem;color:#405754}
+</style>
+<main><header><h1>Asian option desk</h1><p>Price a fixed-strike arithmetic-average option and compare it with a dealer quote.</p></header>
+<form id="ticket"><section><h2>Contract</h2><div class="grid">
+<label>Stock<select name="stock"><option value="AAPL">Apple · AAPL</option><option value="MSFT">Microsoft · MSFT</option><option value="NVDA">NVIDIA · NVDA</option></select></label>
+<label>Option<select name="kind"><option value="call">Call</option><option value="put">Put</option></select></label>
+<label>Valuation date<input type="date" name="start" value="2024-12-31" required></label>
+<label>Maturity date<input type="date" name="expiry" value="2025-06-30" required></label>
+<label>Stock spot (USD)<input name="spot" type="number" step="any" min=".01" value="250.42" required></label>
+<label>Strike (USD)<input name="strike" type="number" step="any" min=".01" value="250" required></label>
+<label>Number of fixings<input type="number" name="fixings" min="1" max="504" value="126" required></label></div>
+<p id="source">Preset stock spots use the <a href="https://www.dow-jones-djia.com/2025/01/01/dow-30-components-closing-prices-for-tuesday-december-31-2024/">31 Dec 2024 closing prices</a>. For another valuation date, supply the spot observed on that date.</p>
+<details><summary>Model assumptions</summary><div class="grid"><label>Annual volatility (%)<input type="number" name="vol" value="30" min="0" max="150" step="any" required></label><label>Annual risk-free rate (%)<input type="number" name="rate" value="1" min="-10" max="30" step="any" required></label></div><p>Scenario assumptions. Zero dividends, ACT/365, equal weights and equally spaced future fixings ending at maturity. Valuation date excluded. USD per share, cash settlement at maturity.</p></details>
+<button id="run">Price option</button><output id="status" role="status"></output></section></form>
+<section id="results" hidden><h2>Model valuation</h2><p id="contract"></p><strong id="value"></strong><p id="interval"></p><p id="benchmark"></p></section>
+<section><h2>Market comparison</h2><p>Enter a dated bid and ask from a dealer or venue for this exact Asian contract. Standard listed equity options have a different payoff.</p>
+<form id="quote"><fieldset id="quoteFields" disabled><div class="grid">
+<label>Quote source<input name="source" placeholder="Dealer or venue" required></label>
+<label>Quote date<input name="date" type="date" required></label>
+<label>Bid (USD per share)<input name="bid" type="number" min="0" step="any" required></label>
+<label>Ask (USD per share)<input name="ask" type="number" min="0" step="any" required></label></div>
+<p><label><input name="match" type="checkbox" required>I checked the underlying, call/put, strike, dates, fixing schedule, currency and settlement against this ticket.</label></p>
+<button>Compare quote</button></fieldset></form>
+<output id="comparison" role="status">No matching market quote supplied.</output></section>
+<footer>PRB222 · Geometric control variate · 20,000 pricing paths and 2,000 independent pilot paths</footer></main>
+<script>
+const ticket=document.querySelector('#ticket'), quote=document.querySelector('#quote');
+const el=id=>document.getElementById(id), field=name=>ticket.elements.namedItem(name);
+const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:4,maximumFractionDigits:4});
+const snapshots={AAPL:250.42,MSFT:421.50,NVDA:134.29};
+let latest, revision=0;
+function resetQuote(){el('comparison').textContent='No matching market quote supplied.'}
+function invalidate(){
+ revision++;latest=null;el('results').hidden=true;el('quoteFields').disabled=true;
+ quote.reset();resetQuote();el('status').textContent='';
+}
+ticket.addEventListener('input',invalidate);
+function updateSpot(){
+ const spot=field('start').value==='2024-12-31'?snapshots[field('stock').value]:'';
+ field('spot').value=spot; field('strike').value=spot===''?'':Math.round(spot);
+}
+field('stock').onchange=updateSpot;field('start').onchange=updateSpot;
+quote.addEventListener('input',resetQuote);
+ticket.onsubmit=async event=>{
+ event.preventDefault();invalidate();const version=revision;
+ const data=Object.fromEntries(new FormData(ticket));el('run').disabled=true;el('status').textContent='Simulating paths…';
+ try{
+  const response=await fetch('/price',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const result=await response.json();if(version!==revision)return;
+  if(!response.ok)throw Error(result.error||'Pricing failed.');
+  latest={data,price:result.model.price};
+  el('contract').textContent=data.stock+' · '+data.kind+' · strike '+usd(+data.strike)+' · maturity '+data.expiry+' · '+data.fixings+' fixings';
+  el('value').textContent=usd(latest.price);
+  el('interval').textContent='90% Monte Carlo interval: '+usd(result.model.ci_low)+' to '+usd(result.model.ci_high);
+  el('benchmark').textContent='Discrete Turnbull–Wakeman estimate: '+usd(result.tw);
+  el('results').hidden=false;el('quoteFields').disabled=false;quote.elements.date.value=data.start;
+  el('status').textContent=result.model.positive_payoffs<30?'Few positive simulated payoffs. The interval may be unreliable.':'Valuation complete.';
+ }catch(error){if(version===revision)el('status').textContent=error.message}
+ finally{el('run').disabled=false}
+};
+quote.onsubmit=event=>{
+ event.preventDefault();if(!latest)return;
+ const q=Object.fromEntries(new FormData(quote)), bid=Number(q.bid),ask=Number(q.ask);
+ if(q.date!==latest.data.start || ask<bid || !q.source.trim()){
+  el('comparison').textContent='Use the valuation date, name the source, and check that ask is at least bid.';return;
+ }
+ const mid=(bid+ask)/2,price=latest.price,position=price<bid?'below the bid':price>ask?'above the ask':'inside the spread';
+ el('comparison').textContent=q.source.trim()+' · '+q.date+' · Midpoint '+usd(mid)+'. Model minus midpoint '+usd(price-mid)+'. Model is '+position+'.';
+};
+</script></html>
